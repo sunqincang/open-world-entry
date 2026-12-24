@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — a dusk courier's open world</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- top-left: title + clock -->
+<div id="brand" class="panel">
+  <span id="brand-dot"></span>
+  <span id="brand-name">EMBERFALL VALE</span>
+  <span id="brand-clock">Golden hour · 18:40</span>
+</div>
+
+<!-- top-center: compass ribbon -->
+<div id="compass" class="panel"><canvas id="compass-canvas" width="420" height="34"></canvas></div>
+
+<!-- left: current commission -->
+<div id="quest-card" class="panel">
+  <div id="quest-head">
+    <span id="quest-tag">Delivery</span>
+    <span id="quest-step">Commission 1 / 7</span>
+  </div>
+  <h1 id="quest-title">Morning flour, by dusk</h1>
+  <p id="quest-body">Collect the parcel, then carry it across the vale.</p>
+  <div id="quest-foot">
+    <span id="quest-dest">◆ Stonebridge Town</span>
+    <span id="quest-dist">0 m</span>
+  </div>
+  <div id="quest-bar"><div id="quest-bar-fill"></div></div>
+</div>
+
+<!-- right: minimap + tally -->
+<div id="map-stack">
+  <div id="minimap-wrap" class="panel">
+    <canvas id="minimap" width="212" height="212"></canvas>
+    <span id="minimap-key">M · map</span>
+  </div>
+  <div id="tally" class="panel">
+    <span>Delivered <b id="tally-done">0</b></span>
+    <span class="tally-sep"></span>
+    <span>Coins <b id="tally-coins">0</b></span>
+    <button id="sound-btn" type="button" title="Toggle sound">Sound off</button>
+  </div>
+</div>
+
+<!-- bottom-center: context prompt + toast -->
+<div id="prompt" class="panel hidden"><span id="prompt-key">E</span><span id="prompt-text"></span></div>
+<div id="toast" class="panel hidden">
+  <span id="toast-icon">✦</span>
+  <span id="toast-main"></span>
+  <span id="toast-sub"></span>
+</div>
+
+<!-- bottom-right: speedometer, only while driving -->
+<div id="speedo" class="panel hidden">
+  <span id="speedo-num">0</span><span id="speedo-unit">km/h</span>
+</div>
+
+<!-- bottom-left: controls -->
+<div id="controls" class="panel">
+  <span><b>W A S D</b> move</span>
+  <span><b>Shift</b> run</span>
+  <span><b>Space</b> jump</span>
+  <span><b>E</b> talk / drive</span>
+  <span><b>M</b> map</span>
+  <span><b>Drag</b> look</span>
+  <span><b>Wheel</b> zoom</span>
+</div>
+
+<!-- full map overlay -->
+<div id="bigmap" class="hidden">
+  <div id="bigmap-card" class="panel">
+    <div id="bigmap-head">
+      <span id="bigmap-title">Emberfall Vale</span>
+      <span id="bigmap-sub">Five villages, one river, seven commissions</span>
+      <span id="bigmap-close">M / Esc · close</span>
+    </div>
+    <div id="bigmap-body">
+      <canvas id="bigmap-canvas" width="720" height="720"></canvas>
+      <aside id="bigmap-side">
+        <h2>Current commission</h2>
+        <p id="bigmap-quest"></p>
+        <h2>Landmarks</h2>
+        <ul id="bigmap-legend"></ul>
+        <h2>Route</h2>
+        <p id="bigmap-route"></p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- opening card, dismissed on first input -->
+<div id="intro">
+  <div id="intro-card" class="panel">
+    <p id="intro-kicker">An open-world delivery tale</p>
+    <h1>Emberfall Vale</h1>
+    <p id="intro-text">You are the vale's last courier. Seven parcels wait between the
+      windmill hill, the stone bridge, the pine camp, the shrine and the lighthouse.
+      Walk them over, or take the little jeep — the light is fading either way.</p>
+    <p id="intro-keys"><b>W A S D</b> move · <b>E</b> collect &amp; deliver · <b>E</b> by the jeep to drive · <b>M</b> map</p>
+    <p id="intro-go">Press any key to set out</p>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
